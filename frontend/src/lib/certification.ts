@@ -4,18 +4,11 @@ import type { Certificate } from "@/types";
 
 export const certifications: Certificate[] = [
   {
-    name: "Intellectual Property Rights for CCS",
-    issuer: "CCS",
-    date: "2024",
-    image: "/Certificates/pictures/MJPN_INTELLECTUAL_PROPERTY_RIGHTS_2024.png",
-    link: "/Certificates/pdf-files/MJPN_ Intellectual_Rights.pdf",
-  },
-  {
-    name: "Career Syntax: The Code for Resume and Interview Success",
-    issuer: "CCS",
-    date: "2025",
-    image: "/Certificates/pictures/MJPN_CAREER_SYNTAX_2025.png",
-    link: "/Certificates/pdf-files/MJPN_Career_Syntax.pdf",
+    name: "Artificial Intelligence (AI) Prompting for Automation Level III",
+    issuer: "Advance Institute of Technology - STACKTREK",
+    date: "2026",
+    image: "/Certificates/pictures/stacktrek_navarro_may_2026.png",
+    link: "/Certificates/pdf-files/STACKTREK_NAVARRO.pdf",
   },
   {
     name: "UXPH MINI 2025 Event Certificate",
@@ -63,7 +56,8 @@ export const certifications: Certificate[] = [
     name: "DevFest Cebu 2025 Event Certificate",
     issuer: "Google Developer Groups",
     date: "2025",
-    image: "/Certificates/pictures/Devfest 2025 Cert - (Mikhail James Navarro) .png",
+    image:
+      "/Certificates/pictures/Devfest 2025 Cert - (Mikhail James Navarro) .png",
     link: "/Certificates/pdf-files/Devfest 2025 Cert - (Mikhail James Navarro) .pdf",
   },
   {
@@ -75,5 +69,6 @@ export const certifications: Certificate[] = [
   },
 ];
 
-export const getRecentCertifications = (limit = certifications.length): Certificate[] =>
-  certifications.slice(0, limit);
+export const getRecentCertifications = (
+  limit = certifications.length,
+): Certificate[] => certifications.slice(0, limit);
