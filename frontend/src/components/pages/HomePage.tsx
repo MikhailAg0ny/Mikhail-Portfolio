@@ -55,17 +55,15 @@ export default function HomePage({ initialSection = "hero" }: HomePageProps) {
       <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
       <SectionRail activeSection={activeSection} onNavigate={handleNavigate} />
 
-      <main className="relative flex flex-col w-full overflow-x-hidden no-scrollbar">
+      <main id="main-content" className="relative flex flex-col w-full overflow-x-hidden no-scrollbar">
         {SECTION_ORDER.map((anchor) => (
           <section
             key={anchor}
             id={anchor}
             data-section={anchor}
             className={cn(
-              "relative w-full snap-start flex flex-col items-center",
-              anchor === "contact"
-                ? "min-h-[100svh] justify-between"
-                : "min-h-[100svh] justify-center"
+              "relative w-full snap-start flex flex-col items-center min-h-[100svh]",
+              anchor === "contact" ? "justify-between" : "justify-start"
             )}
           >
             {SECTION_COMPONENTS[anchor]}

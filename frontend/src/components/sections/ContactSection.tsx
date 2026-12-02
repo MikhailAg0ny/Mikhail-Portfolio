@@ -5,7 +5,7 @@ import * as Tooltip from "@radix-ui/react-tooltip";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Listbox, ListboxButton, ListboxOption, ListboxOptions, Transition } from "@headlessui/react";
 import { FiArrowUpRight, FiX, FiSend, FiCheck, FiAlertCircle, FiChevronDown, FiUsers, FiBriefcase, FiCode, FiHelpCircle, FiMessageSquare, FiTrash2 } from "react-icons/fi";
-import { useSectionPadding, useBreakpoints } from "@/hooks/useBreakpoints";
+import { useSectionPadding } from "@/hooks/useBreakpoints";
 import { toast } from "sonner";
 import emailjs from "@emailjs/browser";
 import { cn } from "@/lib/utils";
@@ -54,8 +54,7 @@ const sanitize = (input: string): string =>
     .replace(/'/g, "&#x27;");
 
 export default function ContactSection() {
-  const { padding, minHeight } = useSectionPadding();
-  const { isShort } = useBreakpoints();
+  const { padding } = useSectionPadding();
 
   const [isOpen, setIsOpen] = useState(false);
   const [formState, setFormState] = useState<FormState>("idle");
@@ -285,11 +284,11 @@ export default function ContactSection() {
     <>
       <div
         className={cn(
-          "flex-1 flex w-full flex-col items-center justify-center px-4 sm:px-8 xl:pr-28 xl:pl-14",
-          isShort ? "pt-16 pb-6" : "pt-20 sm:pt-24 pb-8"
+          "flex-1 flex w-full flex-col items-center",
+          padding
         )}
       >
-        <div className="flex w-full max-w-5xl flex-col items-center justify-center gap-8 sm:gap-10 px-2 sm:px-4">
+        <div className="my-auto flex w-full max-w-5xl flex-col items-center justify-center gap-8 sm:gap-10 px-2 sm:px-4">
           <div className="relative max-w-3xl space-y-3 text-center sm:space-y-4">
             {/* Subtle glow behind header */}
             <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-32 w-72 rounded-full bg-victus-blue/10 blur-3xl" />
@@ -310,7 +309,7 @@ export default function ContactSection() {
                 <Tooltip.Root>
                   <Tooltip.Trigger asChild>
                     <Dialog.Trigger asChild>
-                      <button className="btn-shine inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-victus-blue to-cyan-400 px-8 py-4 text-sm font-bold text-white transition-all hover:scale-105 hover:shadow-lg hover:shadow-victus-blue/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 sm:text-base">
+                      <button className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-victus-blue px-8 py-4 text-sm font-bold text-mica-dark transition-colors hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-mica-dark sm:text-base">
                         Send Me An Email
                         <FiArrowUpRight className="h-4 w-4" />
                       </button>
@@ -574,12 +573,12 @@ export default function ContactSection() {
                       type="submit"
                       disabled={formState === "submitting" || formState === "success"}
                       className={cn(
-                        "btn-shine inline-flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-bold text-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300",
+                        "inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300",
                         formState === "success"
-                          ? "bg-green-500 hover:bg-green-600"
+                          ? "bg-green-700 text-white hover:bg-green-600"
                           : formState === "error"
-                            ? "bg-red-500 hover:bg-red-600"
-                            : "bg-gradient-to-r from-victus-blue to-cyan-400 hover:scale-[1.02] hover:shadow-lg hover:shadow-victus-blue/40",
+                            ? "bg-red-700 text-white hover:bg-red-600"
+                            : "bg-victus-blue text-mica-dark hover:bg-cyan-300",
                         (formState === "submitting" || formState === "success") && "cursor-not-allowed opacity-80"
                       )}
                     >
@@ -619,7 +618,7 @@ export default function ContactSection() {
                       type="button"
                       onClick={handleClearAll}
                       disabled={formState === "submitting"}
-                      className="inline-flex items-center gap-1.5 text-xs text-text-secondary/60 hover:text-red-400 transition-colors focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="inline-flex min-h-[32px] items-center gap-1.5 rounded px-2 py-1 text-xs text-text-secondary/80 hover:text-red-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-victus-blue disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <FiTrash2 className="h-3.5 w-3.5" />
                       Clear All
@@ -630,9 +629,9 @@ export default function ContactSection() {
             </Dialog.Portal>
           </Dialog.Root>
 
-          <div className="w-full max-w-4xl rounded-2xl border border-text-secondary/20 bg-mica-light/40 p-5 sm:p-6 backdrop-blur-xl">
+          <div className="w-full max-w-3xl rounded-2xl border border-text-secondary/20 bg-mica-light/40 p-5 sm:p-6 backdrop-blur-xl">
             <Tooltip.Provider delayDuration={0} skipDelayDuration={400}>
-              <div className="grid grid-cols-1 gap-4 text-center sm:grid-cols-3 sm:gap-4">
+              <div className="grid grid-cols-1 gap-4 text-center sm:grid-cols-2 sm:gap-4">
                 <Tooltip.Root>
                   <Tooltip.Trigger asChild>
                     <div className="glass-card-hover group flex flex-col items-center justify-center rounded-xl p-3 sm:p-4 transition-all hover:-translate-y-1">
@@ -646,24 +645,6 @@ export default function ContactSection() {
                       className="rounded-lg border border-victus-blue/30 bg-mica-dark/95 px-3 py-1 text-[11px] font-medium text-text-secondary shadow-lg backdrop-blur-md"
                     >
                       Tap to copy or email directly
-                      <Tooltip.Arrow className="fill-mica-dark/95" />
-                    </Tooltip.Content>
-                  </Tooltip.Portal>
-                </Tooltip.Root>
-
-                <Tooltip.Root>
-                  <Tooltip.Trigger asChild>
-                    <div className="glass-card-hover group flex flex-col items-center justify-center rounded-xl p-3 sm:p-4 transition-all hover:-translate-y-1">
-                      <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-victus-blue transition-colors group-hover:text-cyan-400">Phone</p>
-                      <p className="text-xs font-medium text-text-secondary group-hover:text-text-primary sm:text-sm">0927 720 4496</p>
-                    </div>
-                  </Tooltip.Trigger>
-                  <Tooltip.Portal>
-                    <Tooltip.Content
-                      sideOffset={6}
-                      className="rounded-lg border border-victus-blue/30 bg-mica-dark/95 px-3 py-1 text-[11px] font-medium text-text-secondary shadow-lg backdrop-blur-md"
-                    >
-                      Available for quick calls or SMS
                       <Tooltip.Arrow className="fill-mica-dark/95" />
                     </Tooltip.Content>
                   </Tooltip.Portal>

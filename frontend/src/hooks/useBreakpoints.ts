@@ -31,25 +31,8 @@ type SectionSpacing = {
 };
 
 export function useSectionPadding(): SectionSpacing {
-  const { isDesktop, isTablet, isShort } = useBreakpoints();
-
-  if (isDesktop) {
-    return {
-      padding: isShort ? "pt-20 pb-12 px-6 xl:pr-24 xl:pl-12" : "pt-24 pb-20 px-8 xl:pr-28 xl:pl-14",
-      minHeight: "100svh",
-    };
-  }
-
-  if (isTablet) {
-    return {
-      padding: isShort ? "pt-20 pb-12 px-6" : "pt-24 pb-16 px-6",
-      minHeight: "100svh",
-    };
-  }
-
-  // Mobile fallback — natural flow without artificial height clipping
   return {
-    padding: isShort ? "pt-16 pb-12 px-4" : "pt-20 pb-16 px-4",
-    minHeight: "auto",
+    padding: "pt-24 pb-12 px-4 sm:pt-28 sm:pb-16 sm:px-6 lg:px-8 xl:pr-24 xl:pl-12",
+    minHeight: "100svh",
   };
 }

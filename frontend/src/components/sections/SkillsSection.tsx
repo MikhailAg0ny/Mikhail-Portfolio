@@ -15,8 +15,8 @@ import { cn } from "@/lib/utils";
 export default function SkillsSection() {
   const [activeTab, setActiveTab] = useState<SkillCategory>("languages");
   const [currentPage, setCurrentPage] = useState(0);
-  const { padding, minHeight } = useSectionPadding();
-  const { isMobile, isShort } = useBreakpoints();
+  const { padding } = useSectionPadding();
+  const { isMobile } = useBreakpoints();
   const swiperRef = useRef<SwiperType | null>(null);
 
   const itemsPerPage = isMobile ? 6 : ITEMS_PER_PAGE;
@@ -52,14 +52,13 @@ export default function SkillsSection() {
 
 
   return (
-    <section
+    <div
       className={cn(
-        "flex w-full items-center justify-center px-2 sm:px-4 lg:px-6",
+        "flex w-full flex-1 flex-col items-center",
         padding
       )}
-      style={{ minHeight: isMobile ? "auto" : minHeight }}
     >
-      <div className="flex w-full max-w-5xl flex-col justify-center gap-3 sm:gap-4 md:gap-6">
+      <div className="my-auto flex w-full max-w-5xl flex-col justify-center gap-3 sm:gap-4 md:gap-6">
         <header className="relative flex-shrink-0 space-y-0.5 text-center sm:space-y-2 md:space-y-3">
           {/* Subtle glow behind header */}
           <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-24 w-48 rounded-full bg-victus-blue/10 blur-3xl" />
@@ -82,9 +81,9 @@ export default function SkillsSection() {
                   <Tooltip.Trigger asChild>
                     <button
                       onClick={() => handleTabChange(category.key)}
-                      className={`relative flex flex-1 min-h-[44px] items-center justify-center rounded-full px-2 py-1.5 text-[0.68rem] sm:px-3 sm:py-2 sm:text-xs md:text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${activeTab === category.key
-                        ? "bg-gradient-to-r from-victus-blue to-cyan-400 text-white shadow-lg shadow-victus-blue/40 scale-105"
-                        : "bg-mica-light/20 text-text-secondary shadow-inner shadow-black/10 hover:bg-mica-light/30 hover:text-white"
+                      className={`relative flex flex-1 min-h-[44px] items-center justify-center rounded-full px-2 py-1.5 text-[0.68rem] sm:px-3 sm:py-2 sm:text-xs md:text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${activeTab === category.key
+                        ? "bg-victus-blue text-mica-dark shadow-sm"
+                        : "bg-mica-light/20 text-text-secondary hover:bg-mica-light/30 hover:text-white"
                         }`}
                       aria-pressed={activeTab === category.key}
                       type="button"
@@ -170,6 +169,6 @@ export default function SkillsSection() {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

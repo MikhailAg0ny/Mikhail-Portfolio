@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { animated, useSpring } from "@react-spring/web";
 import { profile } from "@/lib/profile";
 
 const navLinks = [
@@ -27,12 +26,6 @@ export default function Navbar({ activeSection = "hero", onNavigate }: NavbarPro
   // Only stay transparent when in hero and at the very top
   const isTransparent = isHeroSection && !hasScrolled;
 
-  const [navSpring, navApi] = useSpring(() => ({
-    backgroundColor: isTransparent ? "rgba(42, 47, 53, 0)" : "rgba(42, 47, 53, 0.9)",
-    boxShadow: "0px 0px 0px rgba(0, 0, 0, 0)",
-    config: { tension: 240, friction: 26 },
-  }));
-
   const handleNavClick = (anchor: (typeof navLinks)[number]["anchor"]) => {
     if (onNavigate) {
       onNavigate(anchor);
@@ -45,7 +38,7 @@ export default function Navbar({ activeSection = "hero", onNavigate }: NavbarPro
 
   useEffect(() => {
     const handleScroll = () => {
-      // Treat any scroll away from the top as a cue to show the gray navbar
+      // Treat any scroll away from the top as a cue to show the dark mica navbar
       setHasScrolled(window.scrollY > 16);
     };
 
@@ -57,21 +50,15 @@ export default function Navbar({ activeSection = "hero", onNavigate }: NavbarPro
     };
   }, []);
 
-  useEffect(() => {
-    navApi.start({
-      backgroundColor: isTransparent ? "rgba(42, 47, 53, 0)" : "rgba(42, 47, 53, 0.9)",
-      boxShadow: "0px 0px 0px rgba(0, 0, 0, 0)",
-    });
-  }, [isTransparent, navApi]);
-
   return (
-    <animated.nav
+    <nav
       id="navbar"
-      className={`fixed top-0 z-[100] w-full border-b transition duration-300 ${isTransparent
-        ? "border-transparent bg-transparent backdrop-blur-none"
-        : "border-text-secondary/20 bg-mica-light/90 backdrop-blur-lg"
-        }`}
-      style={navSpring}
+      aria-label="Primary navigation"
+      className={`fixed top-0 z-[100] w-full border-b transition-colors duration-200 ${
+        isTransparent
+          ? "border-transparent bg-transparent backdrop-blur-none"
+          : "border-text-secondary/20 bg-mica-light/90 backdrop-blur-md"
+      }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-10">
         <Link
@@ -105,7 +92,7 @@ export default function Navbar({ activeSection = "hero", onNavigate }: NavbarPro
               return (
                 <li key={link.label}>
                   <a
-                    className="nav-link text-sm font-semibold px-4 py-2 rounded-lg bg-victus-blue/90 text-white shadow-md shadow-victus-blue/30 transition-all hover:bg-victus-blue hover:shadow-lg hover:shadow-victus-blue/40 hover:scale-105"
+                    className="inline-flex items-center rounded-lg bg-victus-blue px-4 py-2 text-sm font-semibold text-mica-dark transition-colors hover:bg-cyan-300"
                     href={path}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -171,7 +158,7 @@ export default function Navbar({ activeSection = "hero", onNavigate }: NavbarPro
                   return (
                     <DropdownMenu.Item
                       key={link.anchor}
-                      className="flex min-h-[44px] cursor-pointer items-center rounded-xl px-3.5 py-2.5 transition bg-victus-blue/90 text-white font-semibold shadow-sm shadow-victus-blue/30 hover:bg-victus-blue hover:shadow-md"
+                      className="flex min-h-[44px] cursor-pointer items-center rounded-xl bg-victus-blue px-3.5 py-2.5 font-semibold text-mica-dark transition-colors hover:bg-cyan-300"
                       asChild
                     >
                       <a
@@ -204,6 +191,6 @@ export default function Navbar({ activeSection = "hero", onNavigate }: NavbarPro
           </DropdownMenu.Portal>
         </DropdownMenu.Root>
       </div>
-    </animated.nav>
+    </nav>
   );
 }

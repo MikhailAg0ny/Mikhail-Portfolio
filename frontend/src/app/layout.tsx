@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import ClickSpark from "@/components/ClickSpark";
 import CustomCursor from "@/components/layout/CustomCursor";
 import ScrollProgress from "@/components/layout/ScrollProgress";
 import VercelAnalyticsClient from "@/components/layout/VercelAnalyticsClient";
@@ -9,10 +8,17 @@ import { PersonJsonLd, WebsiteJsonLd } from "@/components/seo/JsonLd";
 import { Toaster } from "sonner";
 import { profile } from "@/lib/profile";
 
-const inter = Inter({
-  variable: "--font-inter",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
@@ -135,7 +141,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
   viewportFit: "cover",
 };
 
@@ -157,33 +162,31 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" />
         <link rel="shortcut icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/icons/hd-bongo-cat-icon.png" />
-        <meta name="theme-color" content="#000000" />
+        <meta name="theme-color" content="#1A1D21" />
       </head>
       <body
-        className={`${inter.variable} ${jetBrainsMono.variable} antialiased min-h-[100svh] overflow-x-hidden bg-black text-slate-100`}
+        className={`${plusJakartaSans.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable} antialiased min-h-[100svh] overflow-x-hidden bg-mica-dark text-text-primary`}
       >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10001] focus:rounded-lg focus:bg-mica-dark focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-victus-blue focus:ring-2 focus:ring-victus-blue"
+        >
+          Skip to main content
+        </a>
         <CustomCursor />
         <ScrollProgress />
-        <ClickSpark
-          sparkColor="#fff"
-          sparkSize={10}
-          sparkRadius={15}
-          sparkCount={8}
-          duration={400}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="fixed left-0 top-0 z-[-1] h-full w-full object-cover opacity-50"
+          aria-hidden="true"
         >
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="fixed left-0 top-0 z-[-1] h-full w-full object-cover"
-            aria-hidden="true"
-          >
-            <source src="/videos/video_bg.mp4" type="video/mp4" />
-          </video>
-          <div className="relative z-0 h-full w-full bg-black/50">{children}</div>
-          <VercelAnalyticsClient />
-        </ClickSpark>
+          <source src="/videos/video_bg.mp4" type="video/mp4" />
+        </video>
+        <div className="relative z-0 h-full w-full bg-mica-dark/60">{children}</div>
+        <VercelAnalyticsClient />
         <Toaster
           position="top-center"
           toastOptions={{

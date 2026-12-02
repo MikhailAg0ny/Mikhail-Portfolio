@@ -10,8 +10,8 @@ import { useSectionPadding, useBreakpoints } from "@/hooks/useBreakpoints";
 import ElectricBorder from "@/components/ElectricBorder";
 
 export default function AboutSection() {
-  const { padding, minHeight } = useSectionPadding();
-  const { isShort, isMobile } = useBreakpoints();
+  const { padding } = useSectionPadding();
+  const { isShort } = useBreakpoints();
   const [showPreview, setShowPreview] = useState(false);
   const [profileCardHovered, setProfileCardHovered] = useState(false);
   const [cardTilt, setCardTilt] = useState<{ rotateX: number; rotateY: number }>({ rotateX: 0, rotateY: 0 });
@@ -84,15 +84,13 @@ export default function AboutSection() {
   ];
 
   return (
-    <section
+    <div
       className={cn(
-        "flex w-full",
-        padding,
-        "items-center justify-center" // Always center since we are scaling to fit
+        "flex w-full flex-1 flex-col items-center",
+        padding
       )}
-      style={{ minHeight: isMobile ? "auto" : minHeight }}
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-col px-4 sm:px-10 justify-center">
+      <div className="my-auto mx-auto flex w-full max-w-6xl flex-col px-2 sm:px-6 justify-center">
         <header className="relative mb-8 space-y-2.5 text-center sm:mb-12 sm:space-y-3">
           {/* Subtle glow behind header */}
           <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-32 w-64 rounded-full bg-victus-blue/10 blur-3xl" />
@@ -282,8 +280,8 @@ export default function AboutSection() {
             ))}
           </div>
         </div>
-      </div >
-    </section >
+      </div>
+    </div>
   );
 }
 
