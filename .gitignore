@@ -4,8 +4,8 @@ LEARNING.md
 project-task.md
 dos-and-dont-web-portfolio.md
 .copilot/
-prompteng/
-
+1_prompteng/
+2_agents/
 # ── Security & Environment Quarantine ──
 # Prevents accidental staging of secrets, credentials, or payment keys via GitHub Desktop or Git
 .env

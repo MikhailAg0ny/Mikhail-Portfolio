@@ -3,21 +3,22 @@
 import { useCallback } from "react";
 import ImageWithFallback from "@/components/ui/ImageWithFallback";
 import * as Tooltip from "@radix-ui/react-tooltip";
-import { useSectionPadding, useBreakpoints } from "@/hooks/useBreakpoints";
+import { useSectionPadding } from "@/hooks/useBreakpoints";
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { profile } from "@/lib/profile";
 
 export default function HeroSection() {
-  const { padding, minHeight } = useSectionPadding();
-  const { isShort, isMobile } = useBreakpoints();
+  const { padding } = useSectionPadding();
   const shouldReduceMotion = useReducedMotion();
 
   const handleNavigate = useCallback((section: string) => {
     if (typeof window === "undefined") return;
 
     const targetSection = section.toLowerCase();
-    const element = document.getElementById(targetSection) || document.querySelector(`[data-section="${targetSection}"]`);
+    const element =
+      document.getElementById(targetSection) ||
+      document.querySelector(`[data-section="${targetSection}"]`);
     if (element instanceof HTMLElement) {
       element.scrollIntoView({ behavior: "smooth", block: "start" });
     } else {
@@ -25,101 +26,68 @@ export default function HeroSection() {
     }
   }, []);
 
-  const nameText = profile.name;
   const isAvailable = profile.status.isAvailable;
 
   return (
-    <section
+    <div
       className={cn(
-        "relative flex w-full items-center justify-center overflow-hidden",
+        "relative flex w-full flex-1 flex-col items-center overflow-hidden",
         padding
       )}
-      style={{ minHeight: "100svh" }}
     >
-
-      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-8 lg:px-12">
+      <div className="relative my-auto mx-auto w-full max-w-6xl px-2 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:gap-10 lg:grid-cols-[1fr_1.2fr] lg:items-center">
-          {/* Profile Image with Float Animation */}
+          {/* Profile Image */}
           <div className="flex justify-center lg:justify-start">
-            <div className="relative animate-float-subtle">
-              <div className="h-48 w-48 overflow-hidden rounded-full border-4 border-victus-blue shadow-2xl shadow-victus-blue/20 pulse-glow sm:h-64 sm:w-64 lg:h-80 lg:w-80">
-                <ImageWithFallback
-                  src="/images/profile_hd.png"
-                  alt="Mikhail James P. Navarro"
-                  width={320}
-                  height={320}
-                  className="h-full w-full object-cover"
-                  priority
-                />
-              </div>
+            <div className="h-48 w-48 overflow-hidden rounded-full border-2 border-victus-blue/70 bg-mica-light shadow-xl sm:h-64 sm:w-64 lg:h-80 lg:w-80">
+              <ImageWithFallback
+                src="/images/profile_hd.png"
+                alt="Mikhail James P. Navarro"
+                width={320}
+                height={320}
+                className="h-full w-full object-cover"
+                priority
+              />
             </div>
           </div>
 
-          <div className="space-y-5 text-center mx-auto lg:mx-0 lg:max-w-xl lg:text-left">
+          <motion.div
+            className="mx-auto space-y-5 text-center lg:mx-0 lg:max-w-xl lg:text-left"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.35, ease: "easeOut" }}
+          >
             {/* Status Badge */}
             <div className="flex justify-center lg:justify-start">
               {isAvailable ? (
-                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-400 backdrop-blur-sm sm:px-4 sm:py-2 sm:text-sm">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 status-pulse" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                  </span>
+                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-950/60 px-3 py-1.5 text-xs font-medium text-emerald-300 sm:px-4 sm:py-2 sm:text-sm">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
                   {profile.status.badgeText}
                 </div>
               ) : (
-                <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1.5 text-xs font-medium text-red-400 backdrop-blur-sm sm:px-4 sm:py-2 sm:text-sm">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full rounded-full bg-red-400 status-pulse" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
-                  </span>
+                <div className="inline-flex items-center gap-2 rounded-full border border-red-500/40 bg-red-950/60 px-3 py-1.5 text-xs font-medium text-red-300 sm:px-4 sm:py-2 sm:text-sm">
+                  <span className="h-2 w-2 rounded-full bg-red-400" aria-hidden="true" />
                   Busy / Working on a Project
                 </div>
               )}
             </div>
 
-            <p className="text-xs uppercase tracking-[0.45em] text-victus-blue sm:text-sm">Hello There, I am</p>
+            <p className="font-mono text-xs uppercase tracking-[0.35em] text-victus-blue sm:text-sm">
+              Hello There, I am
+            </p>
 
-            {/* Name with Typing Animation + Cursor */}
-            <motion.h1
-              className="fluid-heading-hero font-bold tracking-tight text-text-primary"
-              initial="hidden"
-              animate="visible"
-              variants={{
-                hidden: { opacity: shouldReduceMotion ? 1 : 1 },
-                visible: {
-                  opacity: 1,
-                  transition: {
-                    staggerChildren: shouldReduceMotion ? 0 : 0.06,
-                  },
-                },
-              }}
-            >
-              {nameText.split("").map((char, index) => (
-                <motion.span
-                  key={index}
-                  variants={{
-                    hidden: { opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 10 },
-                    visible: { opacity: 1, y: 0 },
-                  }}
-                >
-                  {char}
-                </motion.span>
-              ))}
-              {/* Blinking Cursor */}
-              <motion.span
-                className="inline-block w-[3px] h-[0.9em] bg-victus-blue ml-1 align-middle animate-blink"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: nameText.length * 0.06 + 0.3 }}
-              />
-            </motion.h1>
+            <h1 className="fluid-heading-hero font-bold tracking-tight text-text-primary">
+              {profile.name}
+            </h1>
 
-            <p className="text-lg font-semibold text-victus-blue sm:text-xl md:text-2xl gradient-text-animated">
+            <p className="text-lg font-semibold text-victus-blue sm:text-xl md:text-2xl">
               {profile.title}
             </p>
+
             <p className="max-w-xl text-sm text-text-secondary sm:text-base md:text-lg">
               {profile.bio.hero}
             </p>
+
             <Tooltip.Provider delayDuration={200} skipDelayDuration={400}>
               <div className="flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start lg:gap-4">
                 <Tooltip.Root>
@@ -127,7 +95,7 @@ export default function HeroSection() {
                     <button
                       type="button"
                       onClick={() => handleNavigate("projects")}
-                      className="btn-shine inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-victus-blue to-cyan-400 px-5 py-3 min-h-[44px] text-sm font-semibold text-white shadow-lg shadow-victus-blue/20 transition-transform duration-300 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80 sm:px-6"
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-victus-blue px-5 py-3 text-sm font-semibold text-mica-dark transition-colors duration-200 hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-mica-dark sm:w-auto sm:px-6"
                     >
                       View My Work
                     </button>
@@ -135,10 +103,10 @@ export default function HeroSection() {
                   <Tooltip.Portal>
                     <Tooltip.Content
                       sideOffset={10}
-                      className="rounded-xl border border-victus-blue/30 bg-mica-dark/95 px-3 py-2 text-xs font-medium text-text-secondary shadow-lg backdrop-blur-xl"
+                      className="rounded-lg border border-victus-blue/30 bg-mica-dark px-3 py-2 text-xs font-medium text-text-secondary shadow-lg"
                     >
                       Jump to highlighted projects
-                      <Tooltip.Arrow className="fill-mica-dark/95" />
+                      <Tooltip.Arrow className="fill-mica-dark" />
                     </Tooltip.Content>
                   </Tooltip.Portal>
                 </Tooltip.Root>
@@ -148,7 +116,7 @@ export default function HeroSection() {
                     <button
                       type="button"
                       onClick={() => handleNavigate("contact")}
-                      className="glass-card-hover inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/5 px-5 py-3 min-h-[44px] text-sm font-semibold text-white transition-transform duration-300 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 sm:px-6"
+                      className="glass-card-hover inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-text-secondary/30 bg-mica-light/60 px-5 py-3 text-sm font-semibold text-text-primary transition-colors duration-200 hover:border-victus-blue/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-victus-blue focus-visible:ring-offset-2 focus-visible:ring-offset-mica-dark sm:w-auto sm:px-6"
                     >
                       Get In Touch
                     </button>
@@ -156,19 +124,18 @@ export default function HeroSection() {
                   <Tooltip.Portal>
                     <Tooltip.Content
                       sideOffset={10}
-                      className="rounded-xl border border-victus-blue/30 bg-mica-dark/95 px-3 py-2 text-xs font-medium text-text-secondary shadow-lg backdrop-blur-xl"
+                      className="rounded-lg border border-victus-blue/30 bg-mica-dark px-3 py-2 text-xs font-medium text-text-secondary shadow-lg"
                     >
                       Opens contact section with direct links
-                      <Tooltip.Arrow className="fill-mica-dark/95" />
+                      <Tooltip.Arrow className="fill-mica-dark" />
                     </Tooltip.Content>
                   </Tooltip.Portal>
                 </Tooltip.Root>
               </div>
             </Tooltip.Provider>
-          </div>
+          </motion.div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
-

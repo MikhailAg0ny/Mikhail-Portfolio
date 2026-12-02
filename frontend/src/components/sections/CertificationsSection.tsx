@@ -10,9 +10,8 @@ import type { Certificate } from "@/types";
 import { cn } from "@/lib/utils";
 
 export default function CertificationsSection() {
-  const { padding, minHeight } = useSectionPadding();
-  const { isShort, isMobile } = useBreakpoints();
-  const adjustedMinHeight = isMobile ? "auto" : minHeight;
+  const { padding } = useSectionPadding();
+  const { isMobile } = useBreakpoints();
   const pageSize = isMobile ? 4 : 6;
   const [page, setPage] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -58,11 +57,10 @@ export default function CertificationsSection() {
   }, []);
 
   return (
-    <section
-      className={cn("flex w-full justify-center", padding)}
-      style={{ minHeight: adjustedMinHeight }}
+    <div
+      className={cn("flex w-full flex-1 flex-col items-center", padding)}
     >
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 sm:gap-6 px-4">
+      <div className="my-auto mx-auto flex w-full max-w-6xl flex-col gap-4 sm:gap-6 px-2 sm:px-4">
         <header className="space-y-2 sm:space-y-3 text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.4em] text-victus-blue">
             Certifications
@@ -165,6 +163,6 @@ export default function CertificationsSection() {
           </div>
         )}
       </div>
-    </section>
+    </div>
   );
 }

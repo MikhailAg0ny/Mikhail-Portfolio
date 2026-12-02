@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Link as LinkIcon, Globe, Newspaper, Play, Trophy, MousePointerClick, Gamepad2 } from "lucide-react";
 
 import { achievements } from "@/lib/achievements";
-import { useSectionPadding, useBreakpoints } from "@/hooks/useBreakpoints";
+import { useSectionPadding } from "@/hooks/useBreakpoints";
 import { cn } from "@/lib/utils";
 
 import type { AchievementImage } from "@/types";
@@ -19,10 +19,9 @@ export default function AchievementsSection() {
   const images = currentAchievement?.images ?? [];
   const [heroImage, ...supportImages] = images;
 
-  const { padding, minHeight } = useSectionPadding();
-  const { isShort, isMobile } = useBreakpoints();
+  const { padding } = useSectionPadding();
   const [hoveredImage, setHoveredImage] = useState<AchievementImage | null>(null);
-  const sectionRef = useRef<HTMLElement | null>(null);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
   const hintTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [showHoldHint, setShowHoldHint] = useState(true);
   const [canRenderPortal, setCanRenderPortal] = useState(false);
@@ -110,12 +109,11 @@ export default function AchievementsSection() {
   };
 
   return (
-    <section
+    <div
       ref={sectionRef}
-      className={cn("flex w-full justify-center", padding)}
-      style={{ minHeight }}
+      className={cn("flex w-full flex-1 flex-col items-center", padding)}
     >
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-10">
+      <div className="my-auto mx-auto w-full max-w-6xl px-2 sm:px-6">
         <header className="space-y-2.5 text-left md:text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.4em] text-victus-blue">
             Achievements
@@ -314,6 +312,6 @@ export default function AchievementsSection() {
           </AnimatePresence>,
           document.body
         )}
-    </section>
+    </div>
   );
 }

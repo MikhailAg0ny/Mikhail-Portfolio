@@ -9,7 +9,7 @@ import { Navigation, Pagination, Keyboard } from 'swiper/modules';
 import type { Swiper as SwiperType } from 'swiper';
 import { useSectionPadding, useBreakpoints } from "@/hooks/useBreakpoints";
 import { ArrowLeftRight, MousePointerClick } from "lucide-react";
-import { motion, useMotionValue, useSpring, useTransform, type Variants } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type Variants } from "framer-motion";
 import type { ProjectCaseStudy } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -203,10 +203,11 @@ export default function ProjectsSection() {
   const [imageIndexes, setImageIndexes] = useState<number[]>(() =>
     projectMediaSources.map(() => 0),
   );
-  const sectionRef = useRef<HTMLElement | null>(null);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
   const hintTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const { padding, minHeight } = useSectionPadding();
-  const { isShort, isMobile } = useBreakpoints();
+  const { padding } = useSectionPadding();
+  const { isMobile } = useBreakpoints();
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     setImageIndexes(projectMediaSources.map(() => 0));
@@ -308,7 +309,7 @@ export default function ProjectsSection() {
     active: {
       opacity: 1,
       y: 0,
-      scale: isMobile ? 1.0 : 1.08,
+      scale: isMobile ? 1.0 : 1.04,
       backgroundColor: "rgba(18, 24, 36, 0.74)",
       borderColor: "rgba(56, 189, 248, 0.25)",
       boxShadow: "0px 16px 28px rgba(0, 0, 0, 0.25), 0 0 15px rgba(0, 207, 232, 0.08)",
@@ -322,7 +323,7 @@ export default function ProjectsSection() {
       },
     },
     hover: {
-      scale: isMobile ? 1.0 : 1.10,
+      scale: isMobile ? 1.0 : 1.06,
       boxShadow: "0px 20px 44px rgba(56, 189, 248, 0.18)",
       transition: {
         type: "spring",
@@ -334,14 +335,13 @@ export default function ProjectsSection() {
   };
 
   return (
-    <section
+    <div
       ref={sectionRef}
-      className={cn("relative flex w-full items-center justify-center", padding)}
-      style={{ minHeight }}
+      className={cn("relative flex w-full flex-1 flex-col items-center", padding)}
     >
-      <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-center gap-4 px-4 sm:gap-6 sm:px-8 lg:px-10">
+      <div className="my-auto mx-auto flex w-full max-w-7xl flex-col items-center justify-center gap-3 px-1 sm:gap-5 sm:px-4 lg:px-6">
         {/* Header */}
-        <div className="relative flex-shrink-0 w-full space-y-1.5 text-center sm:space-y-3">
+        <div className="relative flex-shrink-0 w-full space-y-1.5 text-center sm:space-y-2.5">
           {/* Subtle glow behind header */}
           <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-28 w-56 rounded-full bg-victus-blue/10 blur-3xl" />
           <p className="relative text-sm font-semibold uppercase tracking-[0.4em] text-victus-blue">
@@ -358,7 +358,7 @@ export default function ProjectsSection() {
 
 
         {/* Swiper Carousel */}
-        <div className="relative group mx-auto w-full max-w-7xl overflow-x-hidden px-2 sm:px-4 mt-6 sm:mt-8 lg:mt-12">
+        <div className="relative group mx-auto w-full max-w-7xl overflow-x-hidden px-1 sm:px-4 mt-2 sm:mt-4 lg:mt-6">
           {/* Responsive Swipe / Drag Hint */}
           <div
             className={cn(
@@ -424,7 +424,7 @@ export default function ProjectsSection() {
               },
             }}
             // Keep swiper tall enough to avoid internal scrolling when cards are active
-            style={{ minHeight: '420px', overflow: 'visible', paddingBottom: '16px', paddingTop: '12px' }}
+            style={{ overflow: 'visible', paddingBottom: '12px', paddingTop: '12px' }}
           >
             {projects.map((project, idx) => {
               const primaryTech = project.primaryTech;
@@ -438,13 +438,13 @@ export default function ProjectsSection() {
                   <TiltCardWrapper
                     idx={idx}
                     isActive={isActive}
-                    disabled={isMobile}
+                    disabled={isMobile || Boolean(shouldReduceMotion)}
                     cardVariants={cardVariants}
                     className={cn(
                       "projects-card group relative flex w-full max-w-[540px] flex-col rounded-3xl border bg-transparent p-4 sm:p-5 shadow-lg backdrop-blur-md lg:max-w-[580px] lg:p-5",
                       isActive
-                        ? "h-auto min-h-[440px] sm:min-h-[460px] lg:min-h-[480px]"
-                        : "h-auto min-h-[260px] sm:min-h-[280px] overflow-hidden text-text-secondary/90"
+                        ? "h-auto min-h-[380px] sm:min-h-[400px] lg:min-h-[420px]"
+                        : "h-auto min-h-[240px] sm:min-h-[260px] overflow-hidden text-text-secondary/90"
                     )}
                   >
                     {isActive ? (
@@ -507,13 +507,13 @@ export default function ProjectsSection() {
                           {showCaseStudyButton && project.caseStudyUrl && (
                             <a
                               href={project.caseStudyUrl}
-                              className="btn-shine inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-victus-blue/20 px-4 py-2 text-xs font-semibold text-victus-blue transition-colors hover:bg-victus-blue/30"
+                              className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-victus-blue px-4 py-2 text-xs font-semibold text-mica-dark transition-colors hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
                               aria-label={`Open ${project.title} case study`}
                               target="_blank"
                               rel="noopener noreferrer"
                             >
                               View Project
-                              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                               </svg>
                             </a>
@@ -522,12 +522,12 @@ export default function ProjectsSection() {
                           {project.sourceUrl && (
                             <a
                               href={project.sourceUrl}
-                              className="glass-card-hover inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs font-semibold text-white"
+                              className="glass-card-hover inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-victus-blue"
                               target="_blank"
                               rel="noopener noreferrer"
                             >
                               View Source
-                              <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                              <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
                               </svg>
                             </a>
@@ -587,9 +587,9 @@ export default function ProjectsSection() {
           </Swiper>
 
           {/* Custom Pagination */}
-          <div className="swiper-pagination-custom mt-6 flex flex-shrink-0 items-center justify-center gap-3 sm:mt-10" />
+          <div className="swiper-pagination-custom mt-4 flex flex-shrink-0 items-center justify-center gap-3 sm:mt-6" />
         </div>
       </div>
-    </section>
+    </div>
   );
 }

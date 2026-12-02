@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { SECTION_ORDER, type SectionKey } from "@/lib/sections";
 
 const SECTION_METADATA: Record<SectionKey, { index: string; label: string }> = {
@@ -38,18 +37,18 @@ export default function SectionRail({ activeSection, onNavigate }: SectionRailPr
               aria-current={isActive ? "true" : undefined}
               className="group relative flex h-8 w-8 items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-victus-blue rounded-full transition-transform active:scale-90"
             >
-              {/* Tooltip on hover */}
-              <span className="pointer-events-none absolute right-full mr-3.5 hidden rounded-md border border-white/15 bg-mica-dark/95 px-2.5 py-1 text-xs font-mono font-medium text-slate-200 shadow-xl backdrop-blur-lg whitespace-nowrap transition-all opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:block">
+              {/* Tooltip on hover and keyboard focus */}
+              <span className="pointer-events-none absolute right-full mr-3.5 hidden rounded-md border border-white/15 bg-mica-dark/95 px-2.5 py-1 text-xs font-mono font-medium text-slate-200 shadow-xl whitespace-nowrap transition-all opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:block group-focus-visible:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:block">
                 <span className="text-victus-blue mr-1.5">{meta.index}</span>
                 {meta.label}
               </span>
 
               {/* Indicator Dot / Pill */}
               <span
-                className={`relative block rounded-full transition-all duration-300 ease-out ${
+                className={`relative block rounded-full transition-all duration-200 ease-out ${
                   isActive
-                    ? "h-6 w-2 bg-gradient-to-b from-cyan-300 to-victus-blue shadow-[0_0_12px_rgba(0,207,232,0.85)]"
-                    : "h-2 w-2 bg-slate-500/40 hover:bg-slate-300/80 hover:scale-125"
+                    ? "h-6 w-2 bg-victus-blue"
+                    : "h-2 w-2 bg-slate-500/50 hover:bg-slate-300/80"
                 }`}
               />
             </button>

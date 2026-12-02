@@ -14,8 +14,17 @@ export default function CustomCursor() {
     useEffect(() => {
         setIsMounted(true);
         if (typeof window !== "undefined") {
-            setIsTouchDevice(window.matchMedia("(pointer: coarse)").matches);
+            const coarse = window.matchMedia("(pointer: coarse)").matches;
+            setIsTouchDevice(coarse);
+            if (!coarse) {
+                document.body.setAttribute("data-custom-cursor", "true");
+            }
         }
+        return () => {
+            if (typeof document !== "undefined") {
+                document.body.removeAttribute("data-custom-cursor");
+            }
+        };
     }, []);
 
     // Use Framer Motion values for performance
